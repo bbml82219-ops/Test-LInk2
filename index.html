@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaPhone Ultimate Shop</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:
+    linear-gradient(rgba(0,0,0,0.75),rgba(0,0,0,0.9)),
+    url("https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=1600&auto=format&fit=crop");
+
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* RGB GLOW */
+
+body::before{
+    content:"";
+    position:fixed;
+    width:300px;
+    height:300px;
+    background:radial-gradient(cyan,transparent 70%);
+    border-radius:50%;
+    pointer-events:none;
+    mix-blend-mode:screen;
+    opacity:0.25;
+    transform:translate(-50%,-50%);
+    left:var(--x);
+    top:var(--y);
+    z-index:999;
+}
+
+/* LOADER */
+
+#loader{
+    position:fixed;
+    width:100%;
+    height:100vh;
+    background:black;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:999999;
+    animation:hideLoader 1s forwards;
+    animation-delay:2s;
+}
+
+.loader-logo{
+    font-size:50px;
+    font-weight:bold;
+    color:cyan;
+    text-shadow:0 0 20px cyan;
+    animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.1);}
+    100%{transform:scale(1);}
+}
+
+@keyframes hideLoader{
+    to{
+        opacity:0;
+        visibility:hidden;
+    }
+}
+
+/* FLOAT BG */
+
+.bg{
+    position:fixed;
+    width:100%;
+    height:100%;
+    z-index:-1;
+}
+
+.bubble{
+    position:absolute;
+    bottom:-100px;
+    border-radius:50%;
+    background:rgba(0,255,255,0.08);
+    animation:float linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(0) rotate(0deg);
+    }
+    to{
+        transform:translateY(-120vh) rotate(360deg);
+    }
+}
+
+/* FACE ID */
+
+#faceScan{
+    position:fixed;
+    width:100%;
+    height:100vh;
+    background:black;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:999999;
+}
+
+.scan-box{
+    width:250px;
+    height:320px;
+    border:3px solid cyan;
+    border-radius:20px;
+    position:relative;
+    overflow:hidden;
+    text-align:center;
+    padding-top:120px;
+    box-shadow:0 0 30px cyan;
+}
+
+.scan-line{
+    position:absolute;
+    width:100%;
+    height:5px;
+    background:cyan;
+    top:0;
+    animation:scan 2s infinite;
+}
+
+@keyframes scan{
+    from{top:0;}
+    to{top:100%;}
+}
+
+/* TOP BUTTONS */
+
+#musicBtn,
+#darkModeBtn,
+#cartCounter{
+    position:fixed;
+    right:20px;
+    z-index:9999;
+    border:none;
+    border-radius:50px;
+    padding:12px 18px;
+    font-size:16px;
+    font-weight:bold;
+}
+
+#musicBtn{
+    top:20px;
+    background:cyan;
+    color:black;
+}
+
+#darkModeBtn{
+    top:80px;
+    background:#111;
+    color:white;
+}
+
+#cartCounter{
+    top:140px;
+    background:#111;
+    color:cyan;
+}
+
+/* LOGIN */
+
+#loginPage{
+    width:100%;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.login-box{
+    width:360px;
+    padding:40px;
+    background:rgba(20,20,20,0.8);
+    border-radius:25px;
+    backdrop-filter:blur(15px);
+    box-shadow:0 0 40px rgba(0,255,255,0.2);
+}
+
+.login-box h1{
+    text-align:center;
+    margin-bottom:25px;
+    color:cyan;
+}
+
+.input-box{
+    margin:15px 0;
+}
+
+.input-box input,
+.password-box input{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:#111;
+    color:white;
+    outline:none;
+}
+
+.password-box{
+    position:relative;
+}
+
+.password-box input{
+    padding-right:90px;
+}
+
+.show-pass{
+    position:absolute;
+    right:8px;
+    top:50%;
+    transform:translateY(-50%);
+    border:none;
+    background:cyan;
+    color:black;
+    padding:8px 12px;
+    border-radius:8px;
+}
+
+.login-btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(45deg,cyan,#00bfff);
+    color:black;
+    font-weight:bold;
+    margin-top:15px;
+    cursor:pointer;
+}
+
+#error{
+    color:red;
+    text-align:center;
+    margin-top:15px;
+}
+
+/* WEBSITE */
+
+#mainWebsite{
+    display:none;
+}
+
+/* NAV */
+
+nav{
+    position:sticky;
+    top:0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 6%;
+    background:rgba(0,0,0,0.7);
+    backdrop-filter:blur(15px);
+    z-index:1000;
+}
+
+.logo{
+    font-size:20px;
+    color:cyan;
+    font-weight:bold;
+    text-shadow:0 0 15px cyan;
+}
+
+.menu{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.menu button{
+    padding:10px 16px;
+    border:none;
+    border-radius:12px;
+    background:#111;
+    color:white;
+    cursor:pointer;
+}
+
+.menu button:hover{
+    background:cyan;
+    color:black;
+}
+
+/* HERO */
+
+.hero{
+    min-height:90vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:40px 20px;
+}
+
+.hero h1{
+    font-size:60px;
+    background:linear-gradient(to right,white,cyan);
+    background-clip:text;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.hero p{
+    color:#ddd;
+    margin-top:15px;
+}
+
+.hero-btn{
+    margin-top:30px;
+    padding:15px 35px;
+    border:none;
+    border-radius:50px;
+    background:linear-gradient(45deg,cyan,#00bfff);
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+#countdown{
+    margin-top:25px;
+    color:cyan;
+    font-size:30px;
+}
+
+/* COUPON */
+
+.coupon-box{
+    margin-top:20px;
+}
+
+.coupon-box input{
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#111;
+    color:white;
+}
+
+.coupon-box button{
+    padding:12px 18px;
+    border:none;
+    border-radius:10px;
+    background:cyan;
+    color:black;
+    font-weight:bold;
+}
+
+/* SECTION */
+
+.section{
+    padding:80px 6%;
+}
+
+.section-title{
+    text-align:center;
+    font-size:40px;
+    margin-bottom:50px;
+    text-shadow:0 0 15px cyan;
+}
+
+/* SEARCH */
+
+.search-box{
+    display:flex;
+    justify-content:center;
+    margin-bottom:40px;
+}
+
+.search-box input{
+    width:350px;
+    max-width:90%;
+    padding:15px;
+    border:none;
+    border-radius:50px;
+    background:#111;
+    color:white;
+}
+
+/* PRODUCTS */
+
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:rgba(20,20,20,0.9);
+    border-radius:25px;
+    overflow:hidden;
+    transition:0.4s;
+    transform-style:preserve-3d;
+}
+
+.card:hover{
+    transform:
+    rotateY(10deg)
+    rotateX(10deg)
+    scale(1.05);
+
+    box-shadow:0 0 25px rgba(0,255,255,0.3);
+}
+
+.card img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:20px;
+}
+
+.price{
+    color:cyan;
+    font-size:24px;
+    margin:10px 0;
+}
+
+/* BUTTONS */
+
+.buy-btn,
+.wishlist-btn,
+.pay-btn,
+.cancel-btn{
+    width:100%;
+    padding:13px;
+    border:none;
+    border-radius:12px;
+    margin-top:10px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.buy-btn,
+.pay-btn{
+    background:linear-gradient(45deg,cyan,#00bfff);
+    color:black;
+}
+
+.wishlist-btn{
+    background:#ff2d55;
+    color:white;
+}
+
+.cancel-btn{
+    background:red;
+    color:white;
+}
+
+/* CART */
+
+.cart-item{
+    background:#111;
+    padding:20px;
+    border-radius:18px;
+    margin-bottom:20px;
+    display:flex;
+    justify-content:space-between;
+}
+
+/* BOX */
+
+.payment-box{
+    max-width:500px;
+    margin:auto;
+    background:#111;
+    padding:35px;
+    border-radius:25px;
+}
+
+.payment-box input{
+    width:100%;
+    padding:15px;
+    margin:10px 0;
+    border:none;
+    border-radius:12px;
+    background:#1a1a1a;
+    color:white;
+}
+
+.success{
+    text-align:center;
+    margin-top:20px;
+    color:#00ff88;
+}
+
+/* CHAT */
+
+#chatBox{
+    position:fixed;
+    bottom:20px;
+    left:20px;
+    width:280px;
+    background:#111;
+    border-radius:20px;
+    overflow:hidden;
+    z-index:9999;
+    box-shadow:0 0 20px cyan;
+}
+
+#chatHeader{
+    background:cyan;
+    color:black;
+    padding:12px;
+    font-weight:bold;
+}
+
+#chatMessages{
+    height:180px;
+    overflow-y:auto;
+    padding:10px;
+}
+
+#chatInput{
+    width:100%;
+    padding:12px;
+    border:none;
+    background:#1a1a1a;
+    color:white;
+}
+
+#chatBox button{
+    width:100%;
+    padding:10px;
+    border:none;
+    background:cyan;
+    color:black;
+    font-weight:bold;
+}
+
+/* DARK MODE */
+
+.dark-mode{
+    background:#f5f5f5 !important;
+    color:black !important;
+}
+
+.dark-mode .card,
+.dark-mode .payment-box,
+.dark-mode .cart-item,
+.dark-mode nav{
+    background:white !important;
+    color:black !important;
+}
+
+footer{
+    text-align:center;
+    padding:40px;
+    color:#aaa;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="loader">
+<div class="loader-logo">NovaPhone</div>
+</div>
+
+<div class="bg"></div>
+
+<div id="faceScan">
+<div class="scan-box">
+<div class="scan-line"></div>
+<h1>FACE ID</h1>
+<p>Scanning User...</p>
+</div>
+</div>
+
+<button id="musicBtn" onclick="toggleMusic()">🎵</button>
+<button id="darkModeBtn" onclick="toggleDarkMode()">🌙</button>
+
+<div id="cartCounter">
+🛒 <span id="cartCount">0</span>
+</div>
+
+<!-- LOGIN -->
+
+<div id="loginPage">
+
+<div class="login-box">
+
+<h1>NovaPhone</h1>
+
+<div class="input-box">
+<input type="text" id="username" placeholder="Username">
+</div>
+
+<div class="password-box">
+
+<input type="password" id="password" placeholder="Password">
+
+<button class="show-pass"
+onclick="togglePassword()">
+SHOW
+</button>
+
+</div>
+
+<button class="login-btn"
+onclick="login()">
+LOGIN
+</button>
+
+<p id="error"></p>
+
+<p style="margin-top:20px;text-align:center;color:#777;">
+Username: admin <br>
+Password: 1234
+</p>
+
+</div>
+
+</div>
+
+<!-- WEBSITE -->
+
+<div id="mainWebsite">
+
+<nav>
+
+<div class="logo">NovaPhone</div>
+
+<div class="menu">
+<button onclick="scrollToSection('home')">HOME</button>
+<button onclick="scrollToSection('products')">SHOP</button>
+<button onclick="scrollToSection('cart')">CART</button>
+<button onclick="scrollToSection('payment')">PAYMENT</button>
+<button onclick="scrollToSection('history')">HISTORY</button>
+<button onclick="scrollToSection('profile')">PROFILE</button>
+<button onclick="scrollToSection('delivery')">DELIVERY</button>
+</div>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+<div>
+
+<h1>PREMIUM SMARTPHONE STORE</h1>
+
+<p>
+Gaming phones • Flagship phones • VIP shopping
+</p>
+
+<button class="hero-btn"
+onclick="scrollToSection('products')">
+SHOP NOW
+</button>
+
+<div id="countdown">
+FLASH SALE: 10:00
+</div>
+
+<div class="coupon-box">
+
+<input type="text"
+id="couponInput"
+placeholder="Coupon Code">
+
+<button onclick="applyCoupon()">
+APPLY
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- PRODUCTS -->
+
+<section class="section" id="products">
+
+<h1 class="section-title">
+TOP PHONES
+</h1>
+
+<div class="search-box">
+
+<input type="text"
+id="searchInput"
+placeholder="Search phones..."
+onkeyup="searchPhones()">
+
+</div>
+
+<div class="products">
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=1200&auto=format&fit=crop">
+
+<div class="card-content">
+
+<h2>iPhone Pro Max</h2>
+
+<p>Premium camera and ultra fast performance.</p>
+
+<div class="price">$1299</div>
+
+<p>⭐ 4.9 / 5</p>
+
+<button class="buy-btn"
+onclick="addToCart('iPhone Pro Max',1299)">
+ADD TO CART
+</button>
+
+<button class="wishlist-btn"
+onclick="addWishlist()">
+❤️ ADD TO WISHLIST
+</button>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?q=80&w=1200&auto=format&fit=crop">
+
+<div class="card-content">
+
+<h2>Galaxy Ultra</h2>
+
+<p>Powerful Android flagship phone.</p>
+
+<div class="price">$1199</div>
+
+<p>⭐ 4.8 / 5</p>
+
+<button class="buy-btn"
+onclick="addToCart('Galaxy Ultra',1199)">
+ADD TO CART
+</button>
+
+<button class="wishlist-btn"
+onclick="addWishlist()">
+❤️ ADD TO WISHLIST
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CART -->
+
+<section class="section" id="cart">
+
+<h1 class="section-title">
+YOUR CART
+</h1>
+
+<div id="cartItems"></div>
+
+<h2 style="text-align:right;color:cyan;">
+TOTAL: $<span id="total">0</span>
+</h2>
+
+</section>
+
+<!-- PAYMENT -->
+
+<section class="section" id="payment">
+
+<h1 class="section-title">
+PAYMENT
+</h1>
+
+<div class="payment-box">
+
+<input type="text" placeholder="Card Holder Name">
+<input type="text" placeholder="Card Number">
+<input type="text" placeholder="MM/YY">
+<input type="password" placeholder="CVV">
+
+<button class="pay-btn"
+onclick="payNow()">
+COMPLETE PAYMENT
+</button>
+
+<button class="cancel-btn"
+onclick="cancelPayment()">
+CANCEL
+</button>
+
+<div class="success" id="success"></div>
+
+</div>
+
+</section>
+
+<!-- HISTORY -->
+
+<section class="section" id="history">
+
+<h1 class="section-title">
+📦 ORDER HISTORY
+</h1>
+
+<div class="payment-box">
+<div id="historyList">
+No orders yet.
+</div>
+</div>
+
+</section>
+
+<!-- PROFILE -->
+
+<section class="section" id="profile">
+
+<h1 class="section-title">
+👤 USER PROFILE
+</h1>
+
+<div class="payment-box">
+
+<h2>Username: admin</h2>
+
+<p>Status:
+<span id="vipStatus">
+Normal User
+</span>
+</p>
+
+<button class="pay-btn"
+onclick="upgradeVIP()">
+💎 UPGRADE VIP
+</button>
+
+</div>
+
+</section>
+
+<!-- DELIVERY -->
+
+<section class="section" id="delivery">
+
+<h1 class="section-title">
+🚚 DELIVERY TRACKING
+</h1>
+
+<div class="payment-box">
+
+<h2>Status:</h2>
+
+<p id="deliveryStatus">
+Preparing Package 📦
+</p>
+
+<button class="pay-btn"
+onclick="trackDelivery()">
+TRACK DELIVERY
+</button>
+
+</div>
+
+</section>
+
+<footer>
+NovaPhone © 2026 • Cyberpunk Mobile Store
+</footer>
+
+</div>
+
+<!-- LIVE CHAT -->
+
+<div id="chatBox">
+
+<div id="chatHeader">
+💬 Live Support
+</div>
+
+<div id="chatMessages">
+<p>Support: Hello 👋</p>
+</div>
+
+<input type="text"
+id="chatInput"
+placeholder="Type message...">
+
+<button onclick="sendMessage()">
+SEND
+</button>
+
+</div>
+
+<script>
+
+/* RGB GLOW */
+
+document.addEventListener(
+"mousemove",
+e=>{
+
+document.body.style.setProperty(
+"--x",
+e.clientX + "px"
+);
+
+document.body.style.setProperty(
+"--y",
+e.clientY + "px"
+);
+});
+
+/* BG */
+
+const bg = document.querySelector(".bg");
+
+for(let i=0;i<35;i++){
+
+const bubble =
+document.createElement("div");
+
+bubble.classList.add("bubble");
+
+let size =
+Math.random()*80 + 20;
+
+bubble.style.width =
+size + "px";
+
+bubble.style.height =
+size + "px";
+
+bubble.style.left =
+Math.random()*100 + "%";
+
+bubble.style.animationDuration =
+(Math.random()*10 + 8) + "s";
+
+bg.appendChild(bubble);
+}
+
+/* LOGIN */
+
+function login(){
+
+startFaceID();
+
+setTimeout(()=>{
+
+let user =
+document.getElementById("username").value;
+
+let pass =
+document.getElementById("password").value;
+
+if(user === "admin" && pass === "1234"){
+
+document.getElementById("loginPage")
+.style.display = "none";
+
+document.getElementById("mainWebsite")
+.style.display = "block";
+
+}else{
+
+document.getElementById("error")
+.innerHTML =
+"Wrong username or password!";
+}
+
+},2500);
+}
+
+/* FACE ID */
+
+function startFaceID(){
+
+const scan =
+document.getElementById("faceScan");
+
+scan.style.display = "flex";
+
+setTimeout(()=>{
+scan.style.display = "none";
+},2500);
+}
+
+/* PASSWORD */
+
+function togglePassword(){
+
+const password =
+document.getElementById("password");
+
+const button =
+document.querySelector(".show-pass");
+
+if(password.type === "password"){
+
+password.type = "text";
+button.innerHTML = "HIDE";
+
+}else{
+
+password.type = "password";
+button.innerHTML = "SHOW";
+}
+}
+
+/* SCROLL */
+
+function scrollToSection(id){
+
+document.getElementById(id)
+.scrollIntoView({
+behavior:"smooth"
+});
+}
+
+/* SEARCH */
+
+function searchPhones(){
+
+let input =
+document.getElementById("searchInput")
+.value.toLowerCase();
+
+let cards =
+document.querySelectorAll(".card");
+
+cards.forEach(card=>{
+
+let title =
+card.querySelector("h2")
+.innerText.toLowerCase();
+
+if(title.includes(input)){
+
+card.style.display = "block";
+
+}else{
+
+card.style.display = "none";
+}
+});
+}
+
+/* CART */
+
+let total = 0;
+let cartCount = 0;
+
+function addToCart(name,price){
+
+const cart =
+document.getElementById("cartItems");
+
+const item =
+document.createElement("div");
+
+item.classList.add("cart-item");
+
+item.innerHTML = `
+<h3>${name}</h3>
+<h3>$${price}</h3>
+`;
+
+cart.appendChild(item);
+
+total += price;
+cartCount++;
+
+document.getElementById("total")
+.innerHTML = total;
+
+document.getElementById("cartCount")
+.innerHTML = cartCount;
+
+addHistory(name);
+
+showNotification(
+name + " added to cart!"
+);
+}
+
+/* HISTORY */
+
+function addHistory(name){
+
+const history =
+document.getElementById("historyList");
+
+history.innerHTML += `
+<p>✔ Ordered: ${name}</p>
+`;
+}
+
+/* WISHLIST */
+
+function addWishlist(){
+
+showNotification(
+"Added to Wishlist ❤️"
+);
+}
+
+/* PAYMENT */
+
+function payNow(){
+
+document.getElementById("success")
+.innerHTML =
+"PAYMENT SUCCESSFUL ✓";
+
+showNotification(
+"Payment Successful!"
+);
+}
+
+function cancelPayment(){
+
+document.getElementById("success")
+.innerHTML = "";
+
+showNotification(
+"Payment Cancelled!"
+);
+}
+
+/* DARK MODE */
+
+function toggleDarkMode(){
+
+document.body
+.classList.toggle("dark-mode");
+}
+
+/* MUSIC */
+
+let musicPlaying = false;
+
+function toggleMusic(){
+
+musicPlaying = !musicPlaying;
+
+if(musicPlaying){
+
+showNotification(
+"Music ON 🎵"
+);
+
+}else{
+
+showNotification(
+"Music OFF 🔇"
+);
+}
+}
+
+/* COUNTDOWN */
+
+let time = 600;
+
+setInterval(()=>{
+
+let minutes =
+Math.floor(time / 60);
+
+let seconds =
+time % 60;
+
+document.getElementById(
+"countdown"
+).innerHTML =
+`FLASH SALE:
+${minutes}:${seconds < 10 ? "0" : ""}
+${seconds}`;
+
+if(time > 0){
+time--;
+}
+
+},1000);
+
+/* COUPON */
+
+function applyCoupon(){
+
+let code =
+document.getElementById(
+"couponInput"
+).value;
+
+if(code === "NOVA50"){
+
+showNotification(
+"50% Discount Applied 🎁"
+);
+
+}else{
+
+showNotification(
+"Invalid Coupon ❌"
+);
+}
+}
+
+/* CHAT */
+
+function sendMessage(){
+
+let input =
+document.getElementById(
+"chatInput"
+);
+
+let messages =
+document.getElementById(
+"chatMessages"
+);
+
+messages.innerHTML += `
+<p>You: ${input.value}</p>
+`;
+
+setTimeout(()=>{
+
+messages.innerHTML += `
+<p>Support: Thanks for contacting us 💬</p>
+`;
+
+},1000);
+
+input.value = "";
+}
+
+/* DELIVERY */
+
+function trackDelivery(){
+
+const status =
+document.getElementById(
+"deliveryStatus"
+);
+
+status.innerHTML =
+"Out for Delivery 🚚";
+
+setTimeout(()=>{
+
+status.innerHTML =
+"Delivered ✅";
+
+},4000);
+}
+
+/* VIP */
+
+function upgradeVIP(){
+
+document.getElementById(
+"vipStatus"
+).innerHTML =
+"VIP MEMBER 💎";
+
+showNotification(
+"VIP Activated 💎"
+);
+}
+
+/* NOTIFY */
+
+function showNotification(text){
+
+const notify =
+document.createElement("div");
+
+notify.innerHTML = text;
+
+notify.style.position = "fixed";
+notify.style.top = "20px";
+notify.style.right = "20px";
+notify.style.padding = "15px 25px";
+notify.style.background =
+"linear-gradient(45deg,cyan,#00bfff)";
+notify.style.color = "black";
+notify.style.fontWeight = "bold";
+notify.style.borderRadius = "12px";
+notify.style.boxShadow =
+"0 0 20px cyan";
+notify.style.zIndex = "9999";
+
+document.body.appendChild(notify);
+
+setTimeout(()=>{
+notify.remove();
+},2500);
+}
+
+</script>
+
+</body>
+</html>
